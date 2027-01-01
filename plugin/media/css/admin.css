@@ -1,0 +1,12 @@
+.lb-voice, .lb-audio { max-width: 640px; }
+.lb-voice__now, .lb-audio__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; min-height: 38px; }
+.lb-voice__find { margin-top: 12px; }
+.lb-voice__note { margin: 8px 0; }
+.lb-voice__note:empty { display: none; }
+.lb-voice__list { max-height: 340px; margin: 8px 0 0; padding: 0; overflow-y: auto; list-style: none; }
+.lb-voice__list li { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid color-mix(in srgb, currentColor 12%, transparent); }
+.lb-voice__pick { flex: 1; min-width: 0; padding: 10px 8px; border: 0; background: none; color: inherit; text-align: start; }
+.lb-voice__pick:hover { background: color-mix(in srgb, currentColor 6%, transparent); }
+.lb-voice__pick span { display: block; font-size: .875em; opacity: .75; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lb-audio audio { display: block; width: 100%; margin-bottom: 12px; }
+.lb-audio audio[hidden] { display: none; }

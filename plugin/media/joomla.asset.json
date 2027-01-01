@@ -1,0 +1,18 @@
+{
+	"$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
+	"name": "plg_system_lazybirdreadaloud",
+	"version": "1.0.0",
+	"description": "Lazybird Read Aloud",
+	"license": "GPL-2.0-or-later",
+	"assets": [
+		{ "name": "plg_system_lazybirdreadaloud.player", "type": "style", "uri": "plg_system_lazybirdreadaloud/player.css" },
+		{ "name": "plg_system_lazybirdreadaloud.player", "type": "script", "uri": "plg_system_lazybirdreadaloud/player.js", "attributes": { "defer": true } },
+		{ "name": "plg_system_lazybirdreadaloud.player", "type": "preset", "dependencies": [ "plg_system_lazybirdreadaloud.player#style", "plg_system_lazybirdreadaloud.player#script" ] },
+		{ "name": "plg_system_lazybirdreadaloud.admin", "type": "style", "uri": "plg_system_lazybirdreadaloud/admin.css" },
+		{ "name": "plg_system_lazybirdreadaloud.queue", "type": "script", "uri": "plg_system_lazybirdreadaloud/queue.js", "dependencies": [ "core" ], "attributes": { "defer": true } },
+		{ "name": "plg_system_lazybirdreadaloud.voice", "type": "script", "uri": "plg_system_lazybirdreadaloud/voice.js", "dependencies": [ "core" ], "attributes": { "defer": true } },
+		{ "name": "plg_system_lazybirdreadaloud.voice", "type": "preset", "dependencies": [ "plg_system_lazybirdreadaloud.admin#style", "plg_system_lazybirdreadaloud.voice#script" ] },
+		{ "name": "plg_system_lazybirdreadaloud.article", "type": "script", "uri": "plg_system_lazybirdreadaloud/article.js", "dependencies": [ "core" ], "attributes": { "defer": true } },
+		{ "name": "plg_system_lazybirdreadaloud.article", "type": "preset", "dependencies": [ "plg_system_lazybirdreadaloud.admin#style", "plg_system_lazybirdreadaloud.article#script" ] }
+	]
+}

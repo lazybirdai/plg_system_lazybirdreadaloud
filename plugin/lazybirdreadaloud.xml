@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="plugin" group="system" method="upgrade">
+	<name>System - Lazybird Read Aloud</name>
+	<author>Lazybird</author>
+	<creationDate>2027-01</creationDate>
+	<copyright>(C) 2027 LAZYBIRD COMPANY LIMITED.</copyright>
+	<license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+	<authorEmail>ellis@lazybird.app</authorEmail>
+	<authorUrl>https://www.lazybird.app</authorUrl>
+	<version>1.0.0</version>
+	<description>PLG_SYSTEM_LAZYBIRDREADALOUD_DESCRIPTION</description>
+	<namespace path="src">Lazybird\Plugin\System\LazybirdReadAloud</namespace>
+	<files>
+		<folder plugin="lazybirdreadaloud">services</folder>
+		<folder>sql</folder>
+		<folder>src</folder>
+		<filename>LICENSE.txt</filename>
+	</files>
+	<media destination="plg_system_lazybirdreadaloud" folder="media">
+		<folder>css</folder>
+		<folder>js</folder>
+		<filename>joomla.asset.json</filename>
+	</media>
+	<languages folder="language">
+		<language tag="en-GB">en-GB/plg_system_lazybirdreadaloud.ini</language>
+		<language tag="en-GB">en-GB/plg_system_lazybirdreadaloud.sys.ini</language>
+	</languages>
+	<install>
+		<sql>
+			<file driver="mysql" charset="utf8">sql/install.mysql.utf8.sql</file>
+			<file driver="postgresql" charset="utf8">sql/install.postgresql.utf8.sql</file>
+		</sql>
+	</install>
+	<uninstall>
+		<sql>
+			<file driver="mysql" charset="utf8">sql/uninstall.mysql.utf8.sql</file>
+			<file driver="postgresql" charset="utf8">sql/uninstall.postgresql.utf8.sql</file>
+		</sql>
+	</uninstall>
+	<updateservers>
+		<server type="extension" priority="1" name="Lazybird Read Aloud">https://raw.githubusercontent.com/lazybirdai/plg_system_lazybirdreadaloud/main/update.xml</server>
+	</updateservers>
+	<config>
+		<fields name="params" addfieldprefix="Lazybird\Plugin\System\LazybirdReadAloud\Field">
+			<fieldset name="basic">
+				<field name="api_key" type="apikey" label="PLG_SYSTEM_LAZYBIRDREADALOUD_API_KEY" />
+				<field name="voice" type="voice" label="PLG_SYSTEM_LAZYBIRDREADALOUD_VOICE" default="tgJ2Hes6DauwTg8kFrRPLN|Elyssia" />
+				<field name="auto" type="radio" layout="joomla.form.field.radio.switcher" label="PLG_SYSTEM_LAZYBIRDREADALOUD_AUTO" description="PLG_SYSTEM_LAZYBIRDREADALOUD_AUTO_DESC" default="0" filter="integer">
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field name="catids" type="category" extension="com_content" multiple="true" layout="joomla.form.field.list-fancy-select" label="PLG_SYSTEM_LAZYBIRDREADALOUD_CATEGORIES" description="PLG_SYSTEM_LAZYBIRDREADALOUD_CATEGORIES_DESC" filter="intarray" showon="auto:1" />
+				<field name="read_title" type="radio" layout="joomla.form.field.radio.switcher" label="PLG_SYSTEM_LAZYBIRDREADALOUD_READ_TITLE" default="1" filter="integer">
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+			</fieldset>
+			<fieldset name="player" label="PLG_SYSTEM_LAZYBIRDREADALOUD_PLAYER">
+				<field name="placement" type="list" label="PLG_SYSTEM_LAZYBIRDREADALOUD_PLACEMENT" description="PLG_SYSTEM_LAZYBIRDREADALOUD_PLACEMENT_DESC" default="before" validate="options">
+					<option value="before">PLG_SYSTEM_LAZYBIRDREADALOUD_PLACEMENT_BEFORE</option>
+					<option value="after">PLG_SYSTEM_LAZYBIRDREADALOUD_PLACEMENT_AFTER</option>
+					<option value="manual">PLG_SYSTEM_LAZYBIRDREADALOUD_PLACEMENT_MANUAL</option>
+				</field>
+				<field name="label" type="text" label="PLG_SYSTEM_LAZYBIRDREADALOUD_LABEL" hint="PLG_SYSTEM_LAZYBIRDREADALOUD_LISTEN" maxlength="120" />
+				<field name="accent" type="color" label="PLG_SYSTEM_LAZYBIRDREADALOUD_ACCENT" default="#b44a12" validate="color" />
+			</fieldset>
+		</fields>
+	</config>
+</extension>
